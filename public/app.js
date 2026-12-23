@@ -390,9 +390,6 @@ function safeNext(value) {
   }
   return "#account";
 }
-function demoEmailNotice() {
-  return session.demoAuth ? '<p class="notice" role="status">课程演示站使用 HTTP，传输内容可能被他人读取。请仅使用临时演示密码，切勿填写校园账号密码或其他常用密码。</p>' : "";
-}
 function accountUnavailable(title) {
   main.innerHTML=`<div class="narrow">${heading(title)}
     <section class="panel form">
@@ -406,7 +403,7 @@ function login(params) {
   const setupLink=escape(link("setup",{next:params.get("next")}));
   const resetLink=escape(link("setup",{next:params.get("next"),reset:"1"}));
   main.innerHTML = `<div class="narrow">${heading("登录 FlowU")}
-    <section class="panel form">${demoEmailNotice()}<form class="form" data-form="login">
+    <section class="panel form"><form class="form" data-form="login">
       <label class="field">北大学生邮箱<input name="email" required type="email" autocomplete="username" maxlength="96" placeholder="学号@stu.pku.edu.cn"></label>
       <label class="field">密码<input name="password" required type="password" autocomplete="current-password" maxlength="256"></label>
       <p class="form-error" role="alert" hidden></p>
@@ -419,7 +416,7 @@ function setup(params) {
   const title=params.get("reset")==="1" ? "重设密码" : "注册或设置密码";
   const back=session.email ? "#privacy" : escape(link("login",{next:params.get("next")}));
   main.innerHTML=`<div class="narrow">${heading(title,"验证北大学生邮箱后，设置你的登录密码。")}
-    <section class="panel">${demoEmailNotice()}<form class="form" data-form="${emailSent ? "set-password" : "request"}">
+    <section class="panel"><form class="form" data-form="${emailSent ? "set-password" : "request"}">
       <label class="field">北大学生邮箱<input name="email" required type="email" autocomplete="username" maxlength="96"
         placeholder="学号@stu.pku.edu.cn" value="${escape(setupEmail || session.email || "")}"${emailSent || session.email ? " readonly" : ""}></label>
       ${emailSent ? `<label class="field">邮箱验证码<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6 位数字"></label>
