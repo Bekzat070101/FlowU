@@ -21,3 +21,17 @@ app logs web
 ```
 
 在外部浏览器打开开发舱实际提供的地址，验证首页、演示路径和静态资源。课程工作台的 GitHub 仓库、小组开发舱运行的版本和展廊填写的前端地址须对应同一个项目。总结报告记录实际开发舱地址和展廊链接。源码 ZIP 从核验过的提交整理，保持 `index.html` 位于解压后可访问的入口位置。
+
+## FlowU LAN 完整版运行说明
+
+本分支包含 Node.js 服务、SQLite 迁移和网页源码。上方静态 Demo 的运行方式不适用于本分支。请使用 Node.js 24 或更新版本，从仓库根目录执行以下命令。
+
+```sh
+npm run build
+npm run seed-demo
+npm start
+```
+
+第二步可选，会加入 17 条示例帖。默认访问 http://127.0.0.1:3000。前端或服务端源码变动后重新构建并重启。Windows 局域网演示可直接运行 Start-FlowU-LAN.cmd，详见[局域网启动说明](局域网启动说明.md)。
+
+仓库不含真实账号、数据库或密钥。按需复制 .env.example 为 .env 并填写配置。课程开发舱需先确认 Node.js 版本、可用端口和平台提供的访问地址，再设置 FLOWU_HOST、FLOWU_PORT 和 FLOWU_ORIGIN。真实注册和登录依赖发信服务及 HTTPS。

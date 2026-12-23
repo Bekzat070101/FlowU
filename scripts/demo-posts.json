@@ -1,0 +1,189 @@
+[
+  {
+    "kind": "sell",
+    "title": "出 24 英寸显示器",
+    "description": "1080p 显示器，含电源线和 HDMI 线。支架底座有轻微划痕，可在燕园校区现场点亮验货。",
+    "campus": "燕园校区",
+    "amount_cents": 20000,
+    "demo_key": "FU-004",
+    "demo_photo": "monitor",
+    "demo_status": "已售",
+    "demo_schedule": "燕园校区，校内公共地点面交"
+  },
+  {
+    "kind": "sell",
+    "title": "转让《统计学》第四版",
+    "description": "统计学课用书，第四版，前两章有铅笔划线，书脊完好。",
+    "campus": "燕园校区",
+    "amount_cents": 2500,
+    "demo_key": "demo-statistics",
+    "demo_photo": "statistics",
+    "demo_status": "在售",
+    "demo_schedule": "工作日晚，图书馆南门"
+  },
+  {
+    "kind": "sell",
+    "title": "出二手护眼台灯",
+    "description": "桌面护眼台灯，灯臂可调，开关正常。搬宿舍清理闲置，可以面交时试用。",
+    "campus": "医学部校区",
+    "amount_cents": 3500,
+    "demo_key": "demo-lamp",
+    "demo_photo": "lamp",
+    "demo_status": "在售",
+    "demo_schedule": "工作日傍晚，校内面交"
+  },
+  {
+    "kind": "sell",
+    "title": "出 26 英寸行李箱",
+    "description": "26 英寸银色行李箱，万向轮正常，外壳有正常使用痕迹。",
+    "campus": "燕园校区",
+    "amount_cents": 9000,
+    "demo_key": "demo-luggage",
+    "demo_photo": "luggage",
+    "demo_status": "在售",
+    "demo_schedule": "周五晚，燕园校内公共地点"
+  },
+  {
+    "kind": "sell",
+    "title": "出 65W 双口充电器",
+    "description": "支持 65W 快充，两个接口均可正常使用。出充电头，可当面试用。",
+    "campus": "燕园校区",
+    "amount_cents": 4500,
+    "demo_key": "demo-charger",
+    "demo_photo": "charger",
+    "demo_status": "在售",
+    "demo_schedule": "课后可在理教入口交接"
+  },
+  {
+    "kind": "sell",
+    "title": "两本编程入门书打包",
+    "description": "两本入门教材一起出，内页完整，适合自学 Python。",
+    "campus": "燕园校区",
+    "amount_cents": 4500,
+    "demo_key": "demo-python",
+    "demo_photo": "python",
+    "demo_status": "在售",
+    "demo_schedule": "晚饭后图书馆南门面交"
+  },
+  {
+    "kind": "gift",
+    "title": "赠送 A4 活页文件夹",
+    "description": "闲置的活页夹和十来张替芯，适合整理打印讲义。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-gift",
+    "demo_photo": null,
+    "demo_status": "可领取",
+    "demo_schedule": "周四晚在图书馆南门自取"
+  },
+  {
+    "kind": "want",
+    "title": "求购《统计学》第四版",
+    "description": "求同版统计学教材一本，预算 30 元以内，书脊完整即可。",
+    "campus": "燕园校区",
+    "amount_cents": 3000,
+    "demo_key": "demo-want-book",
+    "demo_photo": null,
+    "demo_status": "求购中",
+    "demo_schedule": "周四前燕园校区面交"
+  },
+  {
+    "kind": "want",
+    "title": "求购 24 英寸带 HDMI 的显示器",
+    "description": "预算 250 元以内，周末前能在燕园现场试机。",
+    "campus": "燕园校区",
+    "amount_cents": 25000,
+    "demo_key": "demo-want-screen",
+    "demo_photo": null,
+    "demo_status": "求购中",
+    "demo_schedule": "周末前，燕园校内面交"
+  },
+  {
+    "kind": "want",
+    "title": "求购折叠晾衣架",
+    "description": "最好折叠后不超过 10 厘米厚，预算 35 元。",
+    "campus": "医学部校区",
+    "amount_cents": 3500,
+    "demo_key": "demo-want-rack",
+    "demo_photo": null,
+    "demo_status": "求购中",
+    "demo_schedule": "医学部校区周末自取"
+  },
+  {
+    "kind": "rent",
+    "title": "短租微单和套头",
+    "description": "机身和套头一起租，取还时当面核对电池、存储卡和物品状态。",
+    "campus": "燕园校区",
+    "amount_cents": 5000,
+    "demo_key": "FU-019",
+    "demo_photo": "camera",
+    "demo_status": "可租",
+    "demo_schedule": "周六上午可取，周日下午前归还"
+  },
+  {
+    "kind": "rent",
+    "title": "短租 30 升徒步背包",
+    "description": "附防雨罩，可在体育馆门口取还。",
+    "campus": "燕园校区",
+    "amount_cents": 1500,
+    "demo_key": "demo-rent-bag",
+    "demo_photo": null,
+    "demo_status": "可租",
+    "demo_schedule": "周五晚上可取，周一中午前归还"
+  },
+  {
+    "kind": "borrow",
+    "title": "借科学计算器一下午",
+    "description": "需要可算三角函数的科学计算器。图书馆南门取还，可当面核对外观。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-borrow",
+    "demo_photo": null,
+    "demo_status": "求借中",
+    "demo_schedule": "周五 13:00—17:00"
+  },
+  {
+    "kind": "borrow",
+    "title": "借 HDMI 转接头做课堂汇报",
+    "description": "需要 USB-C 转 HDMI 转接头，取件时可先试连接。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-borrow-adapter",
+    "demo_photo": null,
+    "demo_status": "求借中",
+    "demo_schedule": "周三 14:00—16:30，理教门口"
+  },
+  {
+    "kind": "lost",
+    "title": "寻找体育馆附近的灰色水杯",
+    "description": "杯盖有绿色挂绳，可能遗失在体育馆入口到看台之间。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-lost",
+    "demo_photo": null,
+    "demo_status": "寻找中",
+    "demo_schedule": "周四晚，体育馆入口至看台"
+  },
+  {
+    "kind": "found",
+    "title": "体育馆看台拾到灰色水杯",
+    "description": "杯盖有绿色挂绳，暂由拾获人保管。请在站内说明杯身贴纸的位置。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-found",
+    "demo_photo": null,
+    "demo_status": "待认领",
+    "demo_schedule": "周四 20:30，体育馆看台"
+  },
+  {
+    "kind": "team",
+    "title": "高数期中复习找两位搭子",
+    "description": "目前两人，想再找两位。一起讨论极限和导数，每人先各准备两道题。",
+    "campus": "燕园校区",
+    "amount_cents": null,
+    "demo_key": "demo-team",
+    "demo_photo": null,
+    "demo_status": "招募中",
+    "demo_schedule": "周三 19:00—20:30，理教"
+  }
+]

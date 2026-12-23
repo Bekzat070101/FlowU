@@ -7,3 +7,8 @@ __pycache__/
 .env.*
 !.env.example
 *.log
+
+data/
+dist/
+*.sqlite
+*.sqlite-*

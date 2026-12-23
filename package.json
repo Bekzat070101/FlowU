@@ -1,0 +1,12 @@
+{
+  "name": "flowu-campus-node",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "seed-demo": "node --env-file-if-exists=.env scripts/site-admin.mjs seed-demo",
+    "make-admin": "node --env-file-if-exists=.env scripts/site-admin.mjs make-admin"
+  }
+}
