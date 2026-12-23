@@ -390,7 +390,15 @@ function safeNext(value) {
   }
   return "#account";
 }
+function accountUnavailable(title) {
+  main.innerHTML=`<div class="narrow">${heading(title)}
+    <section class="panel form">
+      <p role="status">当前页面使用 HTTP 连接。为保护邮箱和密码，登录、注册与密码重设仅在 HTTPS 站点开放。</p>
+      <a class="primary" href="#home">继续浏览</a>
+    </section></div>`;
+}
 function login(params) {
+  if (location.protocol!=="https:" || session.secureAuth===false) return accountUnavailable("登录 FlowU");
   if (session.email) return go(safeNext(params.get("next")));
   const setupLink=escape(link("setup",{next:params.get("next")}));
   const resetLink=escape(link("setup",{next:params.get("next"),reset:"1"}));
@@ -403,6 +411,7 @@ function login(params) {
     </form><div class="row"><a class="soft" href="${setupLink}">注册或设置密码</a><a class="account-text-link" href="${resetLink}">忘记密码？</a></div></section></div>`;
 }
 function setup(params) {
+  if (location.protocol!=="https:" || session.secureAuth===false) return accountUnavailable("注册或重设密码");
   const emailSent=setupEmail!=="";
   const title=params.get("reset")==="1" ? "重设密码" : "注册或设置密码";
   const back=session.email ? "#privacy" : escape(link("login",{next:params.get("next")}));

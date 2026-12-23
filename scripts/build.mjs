@@ -4,7 +4,7 @@ const resources = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
-  "/logo.webp": ["logo.webp", "image/webp"],
+  "/logo.svg": ["logo.svg", "image/svg+xml"],
 };
 for (const file of await readdir(new URL("../public/demo-assets/", import.meta.url))) {
   if (file.endsWith(".webp")) resources["/demo-assets/"+file] = ["demo-assets/"+file,"image/webp"];
