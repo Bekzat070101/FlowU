@@ -603,7 +603,62 @@ async function detail(params) {
     if (params.get("report")==="1" && session.email) document.querySelector("#listing-report select")?.focus();
   } catch(error) { if(version===renderVersion) main.innerHTML=status(error.message,'<a class="soft" href="#home">返回首页</a>'); }
 }
+
+// Keep the sidebar still while a new category arrives. Filtering only animates results.
+const motionAllowed=matchMedia("(prefers-reduced-motion: no-preference)");
+const finePointer=matchMedia("(hover: hover) and (pointer: fine)");
+let lastRoute="";
+function revealRoute(page,previousTask) {
+  const previous=lastRoute;
+  lastRoute=location.hash || "#home";
+  if (!motionAllowed.matches || !main.animate || previous===lastRoute) return;
+  const active=main.querySelector(".catalog-sidebar [aria-current]");
+  const ease="cubic-bezier(.22,1,.36,1)";
+  if (active && previousTask) {
+    if (previousTask===active.hash) return;
+    const old=Array.from(active.parentElement.children).find(item=>item.hash===previousTask);
+    if (old) {
+      const x=old.offsetLeft-active.offsetLeft, y=old.offsetTop-active.offsetTop;
+      active.style.setProperty("--from-x",x+"px");
+      active.style.setProperty("--from-y",y+"px");
+      active.classList.add("task-arrived");
+    }
+  }
+  const target=active && previousTask ? main.querySelector(".catalog-split>div") : main;
+  if (page==="detail" || target.querySelector(":scope > .load")) return;
+  target.animate([{opacity:.25,transform:"translateY(12px)"},{opacity:1,transform:"none"}],
+    {duration:360,easing:ease});
+}
+
+// A small spring-like tilt only for precision pointers, never for touch scrolling.
+let surface=null, frame=0;
+function clearSurface() {
+  cancelAnimationFrame(frame);
+  surface?.style.removeProperty("--tilt-x");
+  surface?.style.removeProperty("--tilt-y");
+  surface=null;
+}
+main.addEventListener("pointermove",event=>{
+  if (!motionAllowed.matches || !finePointer.matches || event.pointerType==="touch") return;
+  const card=event.target.closest(".task-card,.catalog-product,.explore-card");
+  if (card!==surface) clearSurface();
+  if (!card) return;
+  surface=card;
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+    const box=card.getBoundingClientRect();
+    card.style.setProperty("--tilt-x",(0.5-(event.clientY-box.top)/box.height)*4+"deg");
+    card.style.setProperty("--tilt-y",((event.clientX-box.left)/box.width-0.5)*5+"deg");
+  });
+});
+main.addEventListener("pointerleave",clearSurface);
+main.addEventListener("pointercancel",clearSurface);
+motionAllowed.addEventListener("change",clearSurface);
+finePointer.addEventListener("change",clearSurface);
+
 function render() {
+  clearSurface();
+  const previousTask=main.querySelector(".catalog-sidebar [aria-current]")?.hash;
   renderVersion++;
   clearTimeout(refreshChatTimer);
   if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -616,6 +671,7 @@ function render() {
   main.classList.toggle("listing-page",view===detail);
   updateNav(page);
   view(params);
+  revealRoute(page,previousTask);
 }
 function formError(form,text) {
   const box=form.querySelector(".form-error");
