@@ -437,11 +437,12 @@ async function api(request, env, route) {
   if ((method==="POST" || method==="DELETE") &&
     request.headers.get("Origin") !== new URL(request.url).origin) fail(403,"请从网站页面发起操作。");
   const secureAuth=new URL(request.url).protocol==="https:";
-  if (!secureAuth && method==="POST" && ["/api/auth/request","/api/auth/set-password","/api/auth/login"].includes(route))
+  const demoAuth=!secureAuth && env.FLOWU_DEMO_EMAIL==="1" && mailReady(env);
+  if (!secureAuth && !demoAuth && method==="POST" && ["/api/auth/request","/api/auth/set-password","/api/auth/login"].includes(route))
     fail(403,"请在 HTTPS 站点登录或注册。");
   if (method==="GET" && route==="/api/state") {
     const user = await account(request,db);
-    return json({email:user?.email || null, isAdmin:Boolean(user?.is_admin), secureAuth, mailReady:secureAuth && mailReady(env),
+    return json({email:user?.email || null, isAdmin:Boolean(user?.is_admin), secureAuth, demoAuth, mailReady:demoAuth || (secureAuth && mailReady(env)),
       flowuId:user ? "FU-"+user.id.slice(0,8).toUpperCase() : null});
   }
   if (method==="POST" && route==="/api/auth/request") return requestCode(request,env);
