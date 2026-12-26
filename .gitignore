@@ -12,3 +12,13 @@ data/
 dist/
 *.sqlite
 *.sqlite-*
+
+# Local credentials and deployment archives
+[Aa]ccess[Kk]ey*.csv
+*.pem
+*.key
+*.pfx
+*.p12
+*.db
+*.sqlite3
+*.zip
